@@ -1,10 +1,13 @@
 import { Button } from '../ui/Button';
+import { useOnboardingStore } from '../../store/onboardingStore';
 
 interface IneligibleScreenProps {
   reason: string;
 }
 
 export function IneligibleScreen({ reason }: IneligibleScreenProps) {
+  const { reset } = useOnboardingStore();
+
   return (
     <div
       role="alert"
@@ -29,7 +32,10 @@ export function IneligibleScreen({ reason }: IneligibleScreenProps) {
 
       <Button
         variant="ghost"
-        onClick={() => (window.location.href = '/')}
+        onClick={() => {
+          reset();
+          window.location.href = '/';
+        }}
       >
         Return to Home
       </Button>
