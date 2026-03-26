@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
-import type { Condition } from '../utils/eligibility';
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import type { Condition } from "../utils/eligibility";
 
 export interface Plan {
   id: string;
@@ -10,13 +10,13 @@ export interface Plan {
   description: string;
   badge?: string;
 }
-export type OnboardingStatus = 'in_progress' | 'ineligible' | 'submitted';
+export type OnboardingStatus = "in_progress" | "ineligible" | "submitted";
 export type OnboardingStep = 1 | 2 | 3 | 4;
 
 export interface BasicInfo {
   name: string;
   email: string;
-  age: number | '';
+  age: number | "";
   country: string;
 }
 
@@ -49,8 +49,8 @@ interface OnboardingState {
 const initialState = {
   userId: null,
   currentStep: 1 as OnboardingStep,
-  status: 'in_progress' as OnboardingStatus,
-  basicInfo: { name: '', email: '', age: '' as '', country: '' },
+  status: "in_progress" as OnboardingStatus,
+  basicInfo: { name: "", email: "", age: "" as "", country: "" },
   screening: {
     conditions: [] as Condition[],
     diabetesControlled: null,
@@ -69,11 +69,14 @@ export const useOnboardingStore = create<OnboardingState>()(
         set((s) => ({ screening: { ...s.screening, ...partial } })),
       setPlan: (plan) => set({ plan }),
       setStep: (step) => set({ currentStep: step }),
-      setIneligible: () => set({ status: 'ineligible' }),
-      setSubmitted: () => set({ status: 'submitted' }),
+      setIneligible: () => set({ status: "ineligible" }),
+      setSubmitted: () => set({ status: "submitted" }),
       setUserId: (userId) => set({ userId }),
       reset: () => set(initialState),
     }),
-    { name: 'onboarding-storage' },
+    {
+      name: "onboarding-storage",
+      storage: createJSONStorage(() => sessionStorage),
+    },
   ),
 );
